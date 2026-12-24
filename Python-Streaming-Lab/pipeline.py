@@ -5,7 +5,7 @@ This file launches BOTH producer and consumer using Python threads to simulate
 a real streaming pipeline.
 
 """
-
+import os
 import threading
 from queue import Queue
 from producer import CSVProducer
@@ -25,7 +25,8 @@ def main():
     and observe live streaming behavior.
     """
     shared_queue = Queue()
-    producer = CSVProducer('Python-Streaming-Lab\\transactions.csv', shared_queue, delay=1.0)
+    csv_path = os.path.join(os.path.dirname(__file__), "transactions.csv")
+    producer = CSVProducer(csv_path, shared_queue, delay=1.0)
     consumer = Consumer(shared_queue)
     thread_p = threading.Thread(target=producer.start)
     thread_c = threading.Thread(target=consumer.start)

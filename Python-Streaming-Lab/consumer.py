@@ -35,6 +35,9 @@ class Consumer:
         """
         while 1:
             event = self.q.get()
+            if event is None:
+                print("Stream ended")
+            break
             print(event)
             print("Consumer")
             self.process(event)
