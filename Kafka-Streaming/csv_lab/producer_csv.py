@@ -17,8 +17,8 @@ with open(csv_path, 'r') as f:
     next(reader) 
     for row in reader:
         print(row)
-        key = row[0]  
-        value = ','.join(row[1:])  
+        key = row[1]  
+        value = ','.join(row)  
         producer.send('transactions', key=key, value=value)
 
         print(f"Sent: {row}")
