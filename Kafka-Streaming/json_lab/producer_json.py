@@ -1,6 +1,3 @@
-
-# Write your JSON producer code here
-
 import time
 from kafka import KafkaProducer
 import json
@@ -18,7 +15,11 @@ with open(json_path, 'r', encoding='utf-8') as f:
         if not line.strip():
             continue
 
-        row = json.loads(line)
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            print(f"Skipping malformed line: {line.strip()}")
+            continue
 
         print(row)
 
@@ -26,7 +27,7 @@ with open(json_path, 'r', encoding='utf-8') as f:
         value = row
 
         producer.send(
-            'transactions',
+            'flights',
             key=key,
             value=value
         )

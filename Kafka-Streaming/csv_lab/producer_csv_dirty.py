@@ -1,4 +1,3 @@
-
 #Write your csv producer code here
 import time
 from kafka import KafkaProducer
@@ -18,8 +17,8 @@ with open(csv_path, 'r') as f:
     next(reader) 
     for row in reader:
         print(row)
-        key = row[0]  
-        value = ','.join(row[1:])  
+        key = row[1]  
+        value = ','.join(row)   
         producer.send('transactions_dirty', key=key, value=value)
 
         print(f"Sent: {row}")
