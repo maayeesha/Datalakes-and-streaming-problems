@@ -22,6 +22,8 @@ class Consumer:
           e.g. a running total for stateful computations.
         """
         self.q = q
+        self.count = 0
+        self.total = 0.0
 
 
     def start(self):
