@@ -143,4 +143,4 @@ Original compose file used `bitnami/spark:3.5`, which is no longer available on 
 - **How is Spark Streaming different from a Kafka consumer?** A consumer is a loop that I write to handle one message at a time. Spark runs a DataFrame query on the stream in micro-batches, and handles parallelism, state, checkpointing and output sinks for me.
 - **What role does Kafka play in this pipeline?** It stores and delivers the events durably, in order per partition and lets them be replayed.
 - **What role does Spark play?** It is the computation engine that parses, filters and transforms the events and writes results.
-- **Why separate storage (Kafka) from computation (Spark)?** Because each system can scale and fail independently, several applications can read the same data and after a bug the data can be replayed into a fixed job.
+- **Why separate storage (Kafka) from computation (Spark)?** Because each system can scale and fail independently, several applications can read the same data and after a bug the data can be replayed into a fixed job within Kafka's retention window.
